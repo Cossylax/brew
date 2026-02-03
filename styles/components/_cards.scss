@@ -1,0 +1,106 @@
+@use '../abstracts/variables' as v;
+
+/* CASES SECTION */
+.cases {
+  width: 100%;
+  margin: 0;
+  margin-top: 30px;
+  padding: 0;
+  display: flex;
+  text-align: center;
+
+  .section-header {
+    background: v.$secondary-color;
+    color: v.$primary-color;
+    margin: 0 auto;
+    padding: 20px;
+
+    h4 {
+      color: v.$primary-color;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 36px;
+      color: v.$primary-color;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: v.$primary-color;
+      max-width: 600px;
+      margin: 0 auto 40px auto;
+    }
+  }
+
+  .cases-grid {
+    display: grid;
+    padding: 50px;
+    grid-template-columns: repeat(3, 1fr); // 3 columns
+    gap: 20px;
+
+    a {
+      display: block;
+      overflow: hidden;
+      text-decoration: none;
+
+      p {
+        color: v.$neutral;
+        font-size: 20px;
+       
+      }
+
+      p span {
+        color: v.$accent-color;
+        font-weight: 600;
+        font-size: 25px;
+      }
+
+      .price {
+        display: flex;
+        flex-direction: row;
+        padding-right: 20px;
+        justify-content: space-between;
+        gap: 0;
+      }
+      
+
+      img {
+        width: 100%;
+        height: 30rem;
+        object-fit: cover;
+        border-radius: 2px;
+        transition: transform 0.5s ease;
+      }
+
+      &:hover img {
+        transform: scale(1.05);
+        opacity: 0.7;
+        background-image: url('img/400.jpg');
+      }
+
+    }
+  }
+}
+
+
+/* STACK CASES IMAGES VERTICALLY ON MOBILE */
+@media (max-width: 768px) {
+  .cases .cases-grid {
+    grid-template-columns: 1fr; // 1 column = vertical stack
+    padding: 20px; // optional: reduce padding
+    gap: 15px; // optional: reduce gap
+  }
+
+  .cases .cases-grid a img {
+    height: auto; // make image adjust naturally
+    max-height: 30rem; // keep original max if you want
+  }
+
+    h2 {
+      font-size: 20px;
+    }
+}
+
+

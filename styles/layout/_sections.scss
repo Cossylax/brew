@@ -1,0 +1,177 @@
+@use '../abstracts/variables' as v;
+
+/* FLEX COLUMNS (for About Section) */
+
+.about .row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 0;
+}
+
+.about .column {
+  display: flex;
+  flex-direction: column;
+  flex-basis: 100%;
+  flex: 1;
+} 
+.column h2 {
+  font-size: 40px;
+  color: v.$primary-color;
+  margin-left: 20px;
+} 
+
+.about .column .column-1,
+.about .column .column-2 {
+  height: 100%;
+}
+
+.about img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about .column-2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: v.$accent-color;
+  color: v.$neutral-color;
+  padding: 30px;
+}
+
+.about h3 {
+  font-size: 40px;
+  font-weight: 100;
+  background: v.$secondary-color;
+  color: v.$primary-color;
+  padding: 10px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+.about p {
+  border-bottom: 1px solid grey;
+}
+
+// location
+.location {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 5px 5px;
+  color: v.$secondary-color;
+  background: v.$accent-color;
+  gap: 40px;
+  font-size: 40px;
+
+  article {
+    flex: 1 1 300px; // responsive width
+    background: url('../img/locat.jpeg') no-repeat center center/cover;
+    padding: 30px;
+    border-radius: 10px;
+    height: 100%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    h3 {
+      font-size: 80px;
+      margin-bottom: 15px;
+      color: v.$primary-color;
+    }
+
+    address {
+      font-style: normal;
+      line-height: 1.6;
+      color: v.$primary-color;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        margin-bottom: 10px;
+        font-size: 16px;
+        color: v.$primary-color;
+
+        time {
+          font-weight: bold;
+          margin-left: 5px;
+          color: v.$primary-color;
+        }
+      }
+    }
+  }
+}
+
+.contacts {
+  display: flex;
+  gap: 2rem; /* space between columns */
+  flex-wrap: wrap; /* allows stacking on smaller screens */
+  padding: 2rem;
+  color: v.$primary-color;
+  
+}
+
+// Each column takes equal width
+.contacts > article {
+  flex: 1 1 300px; /* grow, shrink, base width */
+  background: v.$neutral-color;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+// Optional: style social links
+.social-media a {
+  display: block;
+  margin: 0.5rem 0;
+  text-decoration: none;
+  color: #333;
+}
+
+
+/* Responsive: stack columns on tablet/mobile */
+@media (max-width: 992px) {
+  .cases-grid {
+    grid-template-columns: repeat(2, 1fr); 
+    grid-template-columns: repeat(2, 1fr); // 2 columns
+  }
+}
+
+@media (max-width: 768px) {
+ 
+    .about .row {
+    flex-direction: column;
+  }
+    .about .column {
+    flex-basis: 100%;
+  }
+
+  .column h2 {
+  font-size: 30px;
+  text-align: center;
+} 
+
+   .location {
+    flex-direction: column;
+    gap: 20px;
+    font-size: 20px;
+    text-align: center;
+  }
+
+      .mu {
+        background: v.$primary-color;
+        padding: 10px;
+        width: 20px;
+        border-radius: 100%;
+        text-align: center;
+        align-items: center;
+        cursor: pointer;
+        margin-left: 12rem;
+      }
+}
+
